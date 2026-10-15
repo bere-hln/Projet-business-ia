@@ -54,9 +54,3 @@ def split_data(X, Y, seed= 1):
      Y_test.append(Y[i])
     return np.array(X_train), np.array(Y_train), np.array(X_test), np.array(Y_test)
 
-if __name__ == "__main__":
-    X, Y = load_data("dataset_xor.csv")
-    print("X :", X.shape, " Y :", Y.shape)
-
-    X_train, Y_train, X_test, Y_test = split_data(X, Y)
-    print("Train :", X_train.shape, " Test :", X_test.shape)
