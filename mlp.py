@@ -21,22 +21,38 @@ def feed_forward(X, wH, wO):
     outO = sigmoid(netO) #application de la fonction sigmoid pour obtenir la sortie finale
     return outH, outO
 
+#backpropagation : on corrige les poids pour réduire l'erreur sur UN exemple
+def backprop(x, cible, wH, wO, eta):
 
-
-if __name__ == "__main__":
-    from data import load_data, split_data
- 
-    X, Y = load_data("dataset_xor.csv")
-    X_train, Y_train, X_test, Y_test = split_data(X, Y)
- 
-    wH, wO = init_weights(5, 4, 1)
-    print("wH :", wH.shape, " wO :", wO.shape)
- 
-    x = X_train[0]              # le premier exemple d'entraînement
-    cible = Y_train[0]
+    #1 on fait un feedforward pour avoiroutH et outO 
     outH, outO = feed_forward(x, wH, wO)
-    print("entrée      :", x)
-    print("outH        :", outH.round(3))
-    print("outO        :", outO.round(3))
-    print("cible       :", cible)
-    print("erreur      :", (cible - outO).round(3))
+
+    #2 delta de la sortie : différence entre la sortie et la cible
+    deltaO = []
+    for k in range(len(outO)):
+        d = outO[k]*(1-outO[k])*(cible[k]-outO[k])
+        deltaO.append(d)
+
+    #3 delta de la couche cachée : on calcule l'erreur de la couche cachée
+# on calcul avant de changer wO avec les anciens poids
+    deltaH = []
+    for j in range(len(outH)):
+        somme = 0
+        for k in range(len(outO)):
+            somme = somme + deltaO[k]*wO[j][k]
+        d = outH[j]*(1-outH[j])*somme
+        deltaH.append(d)
+
+    #4 on corrige les poids de la couche cachée vers la sortie
+    for p in range(len(outH)):
+        for q in range(len(deltaO)):
+            wO[p][q] = wO[p][q] + eta*deltaO[q]*outH[p]
+
+    #5 on corrige les poids des entrées vers la couche cachée
+    for p in range(len(x)):
+        for q in range(len(deltaH)):
+            wH[p][q] = wH[p][q] + eta*deltaH[q]*x[p]
+
+    return wH, wO
+
+    
