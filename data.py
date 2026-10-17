@@ -22,7 +22,7 @@ def load_data(file_path):
         Y.append([nombres[5]])   # on prend la 6ème colonne pour Y
 
 
-    """la liste devient un tableau numpy"""
+    """la liste devient un tableau """
     X = np.array(X,dtype=float)
     Y = np.array(Y,dtype=float)
 
