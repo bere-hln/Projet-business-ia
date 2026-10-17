@@ -68,19 +68,5 @@ def train(X_train, Y_train, X_test, Y_test, n_hidden=4, eta=0.2, mu =0.2, max_ep
     return wH, wO, bad_history
 
 
-if __name__ == "__main__":
-    from data import load_data, split_data
- 
-    X, Y = load_data("dataset_xor.csv")
-    X_train, Y_train, X_test, Y_test = split_data(X, Y)
- 
-    wH, wO, bad_history = train(X_train, Y_train, X_test, Y_test, n_hidden=8, max_epochs=3000)
- 
-    print("Epochs effectués :", len(bad_history))
-    print("Bad facts à la dernière epoch :", bad_history[-1])
-    print("Erreur train :", classification_error(X_train, Y_train, wH, wO), "%")
-    print("Erreur test  :", classification_error(X_test, Y_test, wH, wO), "%")
- 
-
 
 
