@@ -54,5 +54,3 @@ def backprop(x, cible, wH, wO, eta):
             wH[p][q] = wH[p][q] + eta*deltaH[q]*x[p]
 
     return wH, wO
-
-    
