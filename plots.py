@@ -40,4 +40,21 @@ def plot_bad_facts(epochs, bad_facts, title ="bad_facts vs epoch", file_name="ba
     print("Graphique enregistré sous le nom :", file_name)
 
 
-
+# graphique en plus (extra) : erreur de classification train et test
+def plot_errors(epochs, train_error, test_error, title="Erreur de classification par epoch",
+                file_name="errors_vs_epoch.png"):
+    plt.figure(figsize=(8, 4.5))
+    plt.plot(epochs, train_error, color="#2a6fdb", linewidth=1.5, label="Train")
+    plt.plot(epochs, test_error, color="#d9622b", linewidth=1.5, linestyle="--", label="Test")
+    plt.xlabel("Epoch")
+    plt.ylabel("Erreur de classification (%)")
+    plt.title(title)
+    plt.ylim(0, 100)
+    plt.grid(alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(file_name, dpi=150)
+    plt.close()
+    print("Graphique sauvegardé :", file_name)
+ 
+ 
