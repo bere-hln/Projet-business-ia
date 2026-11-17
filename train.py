@@ -16,7 +16,7 @@ def classification_error(X, Y, wH, wO):
     return 100* nb_erreurs / len(X)
 
 #fonction d'entrainement du réseau et historique des bad facts
-def train(X_train, Y_train, X_test, Y_test, n_hidden=4, eta=0.2, mu =0.2, max_epochs=1000, seed=1, log_file="training_log.csv"):
+def train(X_train, Y_train, X_test, Y_test, n_hidden=4, eta=0.2, mu =0.2, max_epochs=1000, seed=1, log_file="training_log.csv", save_weights=True, verbose=True):
     # on fixe la topologie et on initialise les poids
     wH, wO = init_weights(5, n_hidden, 1, seed)
 
@@ -63,10 +63,22 @@ def train(X_train, Y_train, X_test, Y_test, n_hidden=4, eta=0.2, mu =0.2, max_ep
 
     log.close()
     # on sauvegarde les poids
-    np.save("weights_wH.npy", wH)
-    np.save("weights_wO.npy", wO)
+    if save_weights:
+        np.save("weights_wH.npy", wH)
+        np.save("weights_wO.npy", wO)
     return wH, wO, bad_history
 
+#test 
+if __name__ == "__main__":
+    from data import load_data, split_data
 
+    X, Y = load_data("dataset_xor.csv")
+    X_train, Y_train, X_test, Y_test = split_data(X, Y)
 
+    wH, wO, bad_history = train(X_train, Y_train, X_test, Y_test, n_hidden=8, max_epochs=3000)
+
+    print("Epochs effectués :", len(bad_history))
+    print("Bad facts à la dernière epoch :", bad_history[-1])
+    print("Erreur train :", classification_error(X_train, Y_train, wH, wO), "%")
+    print("Erreur test  :", classification_error(X_test, Y_test, wH, wO), "%")
 
