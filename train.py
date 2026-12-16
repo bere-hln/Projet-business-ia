@@ -24,7 +24,7 @@ def train(X_train, Y_train, X_test, Y_test, n_hidden=4, eta=0.2, mu =0.2, max_ep
 
     # on ouvre le fichier et on ecrit la ligne des titres
     log=open(log_file, "w")
-    log.write("epoch, bad_facts, good_facts, train_error, test_error\n")
+    log.write("epoch,bad_facts,good_facts,train_error,test_error\n")
 
     for epoch in range(1, max_epochs+1):
         good_facts = 0
@@ -54,11 +54,12 @@ def train(X_train, Y_train, X_test, Y_test, n_hidden=4, eta=0.2, mu =0.2, max_ep
         test_error = classification_error(X_test, Y_test, wH, wO)
 
         # on ecrit une ligne dans le csv après chaque epoch
-        log.write(str(epoch)+","+str(bad_facts)+","+str(good_facts)+","+str(round(train_error, 2))+","+str(test_error)+"\n")
+        log.write(str(epoch)+","+str(bad_facts)+","+str(good_facts)+","+str(round(train_error, 2))+","+str(round(test_error, 2))+"\n")
 
         # on s'arrete si une epoch complète n'a aucun bad fact
         if bad_facts == 0:
-            print("Convergence atteinte à l'epoch", epoch)
+            if verbose:
+                print("Convergence atteinte à l'epoch", epoch)
             break
 
     log.close()
