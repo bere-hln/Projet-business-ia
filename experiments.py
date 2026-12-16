@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from data import load_data, split_data
 from train import train, classification_error
 
-MAX_EPOCHS = 1000
+MAX_EPOCHS = 3000
 
 # on charge les données et on en fait un seul split pour toutes les expériences
 
@@ -50,12 +50,12 @@ for eta in [0.05, 0.1, 0.5]:
         print ("eta =", r[1], "seed =", r[3], "epochs =", r[4], "converge =", r[5], "train =", round(r[6], 1), "test =", round(r[7], 1), "%")
 
 # on écrit tous les résultats dans un fichier CSV
-fichier = open("experiments_results.csv", "w")
+fichier = open("experiments_results_" + str(MAX_EPOCHS) + ".csv", "w")
 fichier.write("n_hidden,eta,mu,seed,epochs,converge,train_error,test_error\n")
 for r in resultats:
     fichier.write(",".join([str(v) for v in r]) + "\n")
 fichier.close()
-print("Results written to experiments_results.csv")
+print("Results written to experiments_results_" + str(MAX_EPOCHS) + ".csv")
 
 # résumé : moyenne par configuration
 print("Summary of results by configuration:")
@@ -93,6 +93,6 @@ plt.ylim(0, 100)
 plt.grid(alpha=0.3)
 plt.legend()
 plt.tight_layout()
-plt.savefig("hidden_vs_error.png", dpi=150)
+plt.savefig("hidden_vs_error_" + str(MAX_EPOCHS) +".png", dpi=150)
 plt.close()
-print("Graph saved to hidden_vs_error.png")
+print("Graph saved to hidden_vs_error_" + str(MAX_EPOCHS) + ".png")
