@@ -16,9 +16,9 @@ def classification_error(X, Y, wH, wO):
     return 100* nb_erreurs / len(X)
 
 #fonction d'entrainement du réseau et historique des bad facts
-def train(X_train, Y_train, X_test, Y_test, n_hidden=4, eta=0.2, mu =0.2, max_epochs=1000, seed=1, log_file="training_log.csv", save_weights=True, verbose=True):
+def train(X_train, Y_train, X_test, Y_test, n_hidden=4, eta=0.2, mu =0.2, max_epochs=1000, seed=1, log_file="training_log.csv", save_weights=True, verbose=True, use_biais=False):
     # on fixe la topologie et on initialise les poids
-    wH, wO = init_weights(5, n_hidden, 1, seed)
+    wH, wO = init_weights(5, n_hidden, 1, seed, use_biais)
 
     bad_history = []
 
