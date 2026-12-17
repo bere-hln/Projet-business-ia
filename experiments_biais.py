@@ -14,7 +14,7 @@ X_train, Y_train, X_test, Y_test = split_data(X, Y, 1)
 
 # lance une configuration avec biais et renvoie ses résultats sous forme de liste
 def run(n_hidden, eta, mu, seed, max_epochs=MAX_EPOCHS):
-    wH, wO, bad_history = train(X_train, Y_train, X_test, Y_train, n_hidden=n_hidden, eta=eta, mu=mu, max_epochs=max_epochs, seed=seed, log_file="experiment_tmp.csv", save_weights=False, verbose=False, use_biais=True)
+    wH, wO, bad_history = train(X_train, Y_train, X_test, Y_test, n_hidden=n_hidden, eta=eta, mu=mu, max_epochs=max_epochs, seed=seed, log_file="experiment_tmp.csv", save_weights=False, verbose=False, use_biais=True)
     epochs = len(bad_history)
     converge = bad_history[-1] == 0
     err_train = classification_error(X_train, Y_train, wH, wO)
